@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -22,3 +23,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+=======
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+>>>>>>> fa2a87cc767a1c77db12cc4b5379f46ad7f55453

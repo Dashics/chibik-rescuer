@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { situationsData } from '../data'; // Пока оставим для карточек
 import { fetchSituations } from '../api'; // Наш GET-запрос
 import SituationList from '../components/SituationList';
+import ChatAssistant from '../components/ChatAssistant';
 
 export default function HomePage() {
   const [search, setSearch] = useState('');
@@ -85,6 +86,7 @@ export default function HomePage() {
           </Link>
         </div>
       )}
+      <ChatAssistant />
     </main>
   );
 }
