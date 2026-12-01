@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { situationsData } from '../data';
-import { deleteSituation } from '../api';
+import { deleteSituation, updateSituationTitle } from '../api';
 
 export default function LessonPage() {
   const { id } = useParams();
@@ -62,6 +62,19 @@ export default function LessonPage() {
           </ul>
         </section>
       </div>
+      <button 
+  onClick={async () => {
+    const newTitle = prompt('Введите новое название:', situation.title);
+    if (newTitle) {
+      await updateSituationTitle(situation.id, newTitle);
+      alert('Название обновлено на сервере!');
+      window.location.reload();
+    }
+  }}
+  style={{ marginTop: '10px', marginLeft: '10px', padding: '10px 20px', background: '#6fb3d9', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' }}
+>
+  Редактировать
+</button>
 
       {/* Кнопка удаления */}
       <button 

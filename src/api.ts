@@ -29,3 +29,13 @@ export async function deleteSituation(id: number) {
   if (!response.ok) throw new Error('Ошибка удаления');
   return true;
 }
+// 4. PATCH-запрос (обновить заголовок)
+export async function updateSituationTitle(id: number, newTitle: string) {
+  const response = await fetch(`${API_URL}/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: newTitle }),
+  });
+  if (!response.ok) throw new Error('Ошибка обновления');
+  return response.json();
+}
